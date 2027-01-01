@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="EngPro" />
+  <title>EngPro - แอปฝึกภาษาอังกฤษ</title>
+  <style>
+    :root {
+      --bg-1: #eef9ff;
+      --bg-2: #f4f1ff;
+      --bg-3: #e8fbf5;
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #1b2a4a;
+      --muted: #5c6f8d;
+      --primary: #3b82f6;
+      --teal: #14b8a6;
+      --lavender: #8b5cf6;
+      --border: #dce9f7;
+      --ok: #10b981;
+      --err: #ef4444;
+      --shadow: 0 10px 28px rgba(37, 99, 235, 0.08);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans Thai", sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      min-height: 100vh;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+    .app { max-width: 960px; margin: 0 auto; padding: 12px 14px 28px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 18px; padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
+      color: #fff; background: linear-gradient(135deg, var(--primary), var(--teal));
+    }
+    .pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe;
+    }
+    .hero {
+      margin-top: 14px; border-radius: 24px; padding: 20px;
+      background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 52%, #ccfbf1 100%);
+      border: 1px solid rgba(255,255,255,0.8); box-shadow: var(--shadow);
+    }
+    .hero h1 { margin: 8px 0 6px; font-size: 22px; }
+    .hero p { margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      font: inherit; border: 0; border-radius: 14px; padding: 10px 14px;
+      font-weight: 700; cursor: pointer; transition: transform .12s ease, opacity .15s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--teal)); color: #fff; }
+    .btn-soft { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 10px; }
+    .section-title { margin: 18px 2px 10px; font-size: 16px; font-weight: 800; }
+    .grid-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (min-width: 720px) { .grid-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 14px; box-shadow: var(--shadow);
+    }
+    .cat-card { text-align: left; width: 100%; display: flex; flex-direction: column; gap: 6px; }
+    .cat-top { display: flex; justify-content: space-between; align-items: center; }
+    .cat-icon {
+      width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center;
+      font-size: 18px; background: #f0f9ff;
+    }
+    .badge { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+    .progress { height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 4px; }
+    .progress > div { height: 100%; background: linear-gradient(90deg, var(--teal), var(--primary)); }
+    .tense-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+    .tense-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 10px; }
+    .tense-label { font-size: 11px; font-weight: 800; color: var(--lavender); text-transform: uppercase; }
+    .quiz-options { display: grid; gap: 8px; margin-top: 12px; }
+    .opt { text-align: left; background: #fff; border: 1.5px solid var(--border); color: var(--text); }
+    .opt.ok { border-color: var(--ok); background: #ecfdf5; }
+    .opt.err { border-color: var(--err); background: #fef2f2; }
+    input[type="text"], input[type="email"] {
+      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid var(--border);
+      font: inherit; background: #fff; color: var(--text);
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .chip { padding: 7px 11px; border-radius: 12px; background: #eff6ff; color: #1e3a8a; font-weight: 700; font-size: 13px; }
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border); padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+    .nav-btn { background: transparent; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; padding: 6px 4px; }
+    .nav-btn.active { color: var(--primary); background: #eff6ff; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .log-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; font-size: 13px; }
+    .log-list li { padding: 8px 10px; border-radius: 12px; background: #f8fafc; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">E</div>
+        <div>EngPro</div>
+      </div>
+      <div class="pills" id="topbarPills"></div>
+    </header>
+    <main id="view"></main>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span>🏠</span><span>บทเรียน</span></button>
+    <button class="nav-btn" data-tab="vocab" onclick="switchTab('vocab')"><span>📖</span><span>คำศัพท์</span></button>
+    <button class="nav-btn" data-tab="level" onclick="switchTab('level')"><span>🎯</span><span>วัดระดับ</span></button>
+    <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')"><span>👤</span><span>โปรไฟล์</span></button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "engpro_v4_accounts";
+    const ACTIVE_KEY = "engpro_v4_active_email";
+
+    const CATEGORIES = [
+      { id: "store", name: "งาน Store", icon: "📦", desc: "สต็อก, เบิกจ่าย, เช็กของ" },
+      { id: "maint", name: "งาน Maintenance", icon: "🛠️", desc: "ซ่อมบำรุง, เครื่องจักร" },
+      { id: "email", name: "การตอบ Email", icon: "✉️", desc: "ทักทาย, แนบไฟล์, ปิดท้าย" },
+      { id: "daily", name: "ชีวิตประจำวัน", icon: "☕", desc: "ซื้อของ, สั่งอาหาร, นัดหมาย" },
+      { id: "travel", name: "การท่องเที่ยว", icon: "🗺️", desc: "ถามทาง, โรงแรม, ที่เที่ยว" },
+      { id: "airport", name: "สนามบิน", icon: "✈️", desc: "เช็กอิน, ตม., เกรต, ดีเลย์" },
+      { id: "general", name: "หมวดทั่วไป", icon: "⭐", desc: "คำศัพท์ใช้บ่อยทุกวัน" }
+    ];
+
+    const WORDS = [
+      {
+        id: "w1", cat: "store", word: "inventory", reading: "อิน-เวน-ทอ-รี", th: "สินค้าคงคลัง / สต็อก",
+        tenses: {
+          past: { form: "audited", reading: "ออด-ดิ-ทิด", ex: "We audited the inventory yesterday.", th: "เราตรวจนับสต็อกเมื่อวาน" },
+          present: { form: "check", reading: "เช็ก", ex: "I check the inventory every morning.", th: "ฉันตรวจสต็อกทุกเช้า" },
+          future: { form: "will update", reading: "วิล อัพ-เดต", ex: "We will update the inventory tomorrow.", th: "เราจะอัปเดตสต็อกพรุ่งนี้" }
+        }
+      },
+      {
+        id: "w2", cat: "store", word: "requisition", reading: "เร-ควิ-ซิ-ชัน", th: "ใบเบิกของ",
+        tenses: {
+          past: { form: "approved", reading: "อะ-พรูฟด์", ex: "She approved the requisition.", th: "เธออนุมัติใบเบิกแล้ว" },
+          present: { form: "submit", reading: "ซับ-มิต", ex: "I submit a requisition in SAP.", th: "ฉันส่งใบเบิกใน SAP" },
+          future: { form: "will issue", reading: "วิล อิช-ชู", ex: "Store will issue the parts soon.", th: "สโตร์จะจ่ายอะไหล่เร็วๆ นี้" }
+        }
+      },
+      {
+        id: "w3", cat: "maint", word: "preventive", reading: "พรี-เวน-ทิฟ", th: "เชิงป้องกัน",
+        tenses: {
+          past: { form: "completed", reading: "คอม-พลี-ทิด", ex: "We completed preventive checks.", th: "เราตรวจเชิงป้องกันเสร็จแล้ว" },
+          present: { form: "schedule", reading: "เชด-จูล", ex: "We schedule preventive maintenance.", th: "เราวางแผนซ่อมบำรุงเชิงป้องกัน" },
+          future: { form: "will inspect", reading: "วิล อิน-สเปกต์", ex: "They will inspect the pump next week.", th: "พวกเขาจะตรวจปั๊มสัปดาห์หน้า" }
+        }
+      },
+      {
+        id: "w4", cat: "maint", word: "breakdown", reading: "เบรก-ดาวน์", th: "เครื่องขัดข้อง / เสีย",
+        tenses: {
+          past: { form: "happened", reading: "แฮป-เพินด์", ex: "A breakdown happened at 2 PM.", th: "เครื่องเสียตอนบ่ายสอง" },
+          present: { form: "report", reading: "รี-พอร์ต", ex: "I report every breakdown immediately.", th: "ฉันแจ้งเหตุขัดข้องทันที" },
+          future: { form: "will fix", reading: "วิล ฟิกซ์", ex: "Engineers will fix the line tonight.", th: "ทีมวิศวกรจะซ่อมสายผลิตคืนนี้" }
+        }
+      },
+      {
+        id: "w5", cat: "email", word: "attachment", reading: "อะ-แทช-เมินท์", th: "ไฟล์แนบ",
+        tenses: {
+          past: { form: "attached", reading: "อะ-แทชด์", ex: "I attached the PO file.", th: "ฉันแนบไฟล์ PO แล้ว" },
+          present: { form: "verify", reading: "เว-ริ-ฟาย", ex: "Please verify the attachment.", th: "กรุณาตรวจสอบไฟล์แนบ" },
+          future: { form: "will send", reading: "วิล เซ็นด์", ex: "I will send the report shortly.", th: "ฉันจะส่งรายงานในไม่ช้า" }
+        }
+      },
+      {
+        id: "w6", cat: "email", word: "confirm", reading: "คอน-เฟิร์ม", th: "ยืนยัน",
+        tenses: {
+          past: { form: "confirmed", reading: "คอน-เฟิร์มด์", ex: "They confirmed the delivery.", th: "พวกเขายืนยันการส่งของแล้ว" },
+          present: { form: "confirm", reading: "คอน-เฟิร์ม", ex: "Kindly confirm your receipt.", th: "โปรดยืนยันการได้รับของ" },
+          future: { form: "will confirm", reading: "วิล คอน-เฟิร์ม", ex: "I will confirm by noon.", th: "ฉันจะยืนยันภายในเที่ยง" }
+        }
+      },
+      {
+        id: "w7", cat: "daily", word: "errand", reading: "เออ-แรนด์", th: "ธุระสั้นๆ",
+        tenses: {
+          past: { form: "ran", reading: "แรน", ex: "I ran an errand after work.", th: "ฉันไปทำธุระหลังเลิกงาน" },
+          present: { form: "do", reading: "ดู", ex: "I do errands on Saturday.", th: "ฉันทำธุระวันเสาร์" },
+          future: { form: "will finish", reading: "วิล ฟิน-นิช", ex: "I will finish my errands early.", th: "ฉันจะทำธุระเสร็จเร็ว" }
+        }
+      },
+      {
+        id: "w8", cat: "travel", word: "itinerary", reading: "ไอ-ทิน-เนอ-เร-รี", th: "แผนการเดินทาง",
+        tenses: {
+          past: { form: "planned", reading: "แพลนด์", ex: "We planned the itinerary last month.", th: "เราวางแผนเที่ยวเมื่อเดือนก่อน" },
+          present: { form: "follow", reading: "ฟอล-โลว์", ex: "We follow the coastal itinerary.", th: "เราเดินตามแผนเลียบชายฝั่ง" },
+          future: { form: "will share", reading: "วิล แชร์", ex: "I will share the itinerary tonight.", th: "ฉันจะแชร์แผนคืนนี้" }
+        }
+      },
+      {
+        id: "w9", cat: "airport", word: "departure", reading: "ดี-พาร์-เชอร์", th: "ขาออก / การออกเดินทาง",
+        tenses: {
+          past: { form: "departed", reading: "ดี-พาร์-ทิด", ex: "The flight departed on time.", th: "เที่ยวบินออกตรงเวลา" },
+          present: { form: "check", reading: "เช็ก", ex: "I check the departure board.", th: "ฉันดูป้ายเที่ยวบินขาออก" },
+          future: { form: "will board", reading: "วิล บอร์ด", ex: "We will board at Gate 4.", th: "เราจะขึ้นเครื่องที่เกต 4" }
+        }
+      },
+      {
+        id: "w10", cat: "general", word: "recommend", reading: "เรก-คะ-เมนด์", th: "แนะนำ",
+        tenses: {
+          past: { form: "recommended", reading: "เรก-คะ-เมน-ดิด", ex: "A friend recommended this place.", th: "เพื่อนแนะนำที่นี่" },
+          present: { form: "recommend", reading: "เรก-คะ-เมนด์", ex: "I strongly recommend it.", th: "ฉันแนะนำอย่างยิ่ง" },
+          future: { form: "will recommend", reading: "วิล เรค-คะ-เมนด์", ex: "I will recommend it to my team.", th: "ฉันจะแนะนำให้ทีม" }
+        }
+      }
+    ];
+
+    function safeGet(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+    }
+    function safeSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function getActiveEmail() {
+      try { return localStorage.getItem(ACTIVE_KEY) || "guest@engpro.app"; } catch { return "guest@engpro.app"; }
+    }
+
+    function loadState() {
+      const email = getActiveEmail();
+      const accounts = safeGet(STORAGE_KEY, {});
+      if (!accounts[email]) {
+        accounts[email] = {
+          email,
+          name: email.split("@")[0] || "ผู้เรียน",
+          xp: 0,
+          streak: 1,
+          level: "Beginner",
+          mastered: [],
+          endlessCount: 0,
+          logs: []
+        };
+      }
+      const now = new Date().toLocaleString("th-TH");
+      accounts[email].logs = [now, ...(accounts[email].logs || [])].slice(0, 12);
+      safeSet(STORAGE_KEY, accounts);
+      return accounts[email];
+    }
+
+    let state = loadState();
+    let currentTab = "home";
+    let vocabFilter = "all";
+    let vocabSearch = "";
+    let quizSession = null;
+
+    function saveState() {
+      const accounts = safeGet(STORAGE_KEY, {});
+      accounts[state.email] = state;
+      safeSet(STORAGE_KEY, accounts);
+      renderTopbar();
+    }
+
+    function speak(text, rate = 1.0) {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    function renderTopbar() {
+      document.getElementById("topbarPills").innerHTML = `
+        <span class="pill">${state.email}</span>
+        <span class="pill">🔥 ${state.streak}</span>
+        <span class="pill">⚡ ${state.xp} XP</span>
+      `;
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      renderView();
+    }
+
+    function loginEmail() {
+      const input = document.getElementById("emailInput");
+      const val = (input?.value || "").trim().toLowerCase();
+      if (!val || !val.includes("@")) return alert("กรุณากรอกอีเมลให้ถูกต้อง");
+      try { localStorage.setItem(ACTIVE_KEY, val); } catch {}
+      state = loadState();
+      renderTopbar();
+      renderView();
+    }
+
+    function getTier(count) {
+      if (count < 4) return { tier: 1, label: "Tier 1 • ง่าย" };
+      if (count < 8) return { tier: 2, label: "Tier 2 • ปานกลาง" };
+      return { tier: 3, label: "Tier 3 • ท้าทาย" };
+    }
+
+    function startEndless(catId = "all") {
+      const pool = catId === "all" ? WORDS : WORDS.filter(w => w.cat === catId);
+      const list = pool.length ? pool : WORDS;
+      const word = list[Math.floor(Math.random() * list.length)];
+      const tenses = ["past", "present", "future"];
+      const tense = tenses[Math.floor(Math.random() * tenses.length)];
+      const tierInfo = getTier(state.endlessCount);
+      const mode = tierInfo.tier === 1 ? "mcq" : tierInfo.tier === 2 ? "fill" : "order";
+
+      const distractors = WORDS.filter(w => w.id !== word.id)
+        .sort(() => Math.random() - 0.5).slice(0, 3)
+        .map(w => w.tenses[tense].form);
+      const choices = [...distractors, word.tenses[tense].form].sort(() => Math.random() - 0.5);
+      const sentenceWords = word.tenses[tense].ex.replace(".", "").split(" ");
+      const shuffled = [...sentenceWords].sort(() => Math.random() - 0.5);
+
+      quizSession = { catId, word, tense, mode, tierInfo, choices, sentenceWords, shuffled, picked: [], answered: false, ok: false };
+      renderView();
+    }
+
+    function renderQuiz() {
+      const q = quizSession;
+      const t = q.word.tenses[q.tense];
+      const tenseTh = { past: "อดีต", present: "ปัจจุบัน", future: "อนาคต" }[q.tense];
+      let body = "";
+
+      if (q.mode === "mcq") {
+        body = `<div class="quiz-options">${q.choices.map(c =>
+          `<button class="opt" onclick="answerQuiz('${c.replace(/'/g, "\\'")}')">${c}</button>`
+        ).join("")}</div>`;
+      } else if (q.mode === "fill") {
+        body = `
+          <p class="muted">เติมรูปคำกริยาช่อง <strong>${tenseTh}</strong> ของ <strong>${q.word.word}</strong> (${q.word.th})</p>
+          <input id="fillInput" type="text" placeholder="พิมพ์คำตอบ เช่น approved / will send" />
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn-primary" onclick="answerQuiz(document.getElementById('fillInput').value)">ตรวจคำตอบ</button>
+          </div>`;
+      } else {
+        body = `
+          <p class="muted">เรียงประโยคให้ถูกต้อง (${t.th})</p>
+          <div class="chips">${q.picked.map((w, i) => `<button class="chip" onclick="unpickWord(${i})">${w}</button>`).join("")}</div>
+          <div class="chips">${q.shuffled.map((w, i) => `<button class="btn-soft btn-sm" onclick="pickWord(${i})">${w}</button>`).join("")}</div>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn-primary" onclick="answerQuiz(qPickedText())">ตรวจประโยค</button>
+          </div>`;
+      }
+
+      document.getElementById("view").innerHTML = `
+        <section class="card" style="margin-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge">${q.tierInfo.label} • พาส${tenseTh}</span>
+            <span class="muted">ข้อที่ ${state.endlessCount + 1}</span>
+          </div>
+          <h2 style="margin:12px 0 4px;">${q.word.word} <span class="muted">(${q.word.reading})</span></h2>
+          <div class="btn-row">
+            <button class="btn-soft btn-sm" onclick="speak('${q.word.word}', 1.0)">🔊 ฟังปกติ</button>
+            <button class="btn-soft btn-sm" onclick="speak('${t.ex}', 0.75)">🐢 ฟังช้า</button>
+          </div>
+          ${body}
+          <div id="quizFeedback" style="margin-top:12px;"></div>
+          <div class="btn-row" style="margin-top:14px;">
+            <button class="btn-primary" onclick="startEndless(quizSession.catId)">ข้อถัดไปไม่จำกัด →</button>
+            <button class="btn-soft" onclick="quizSession=null;renderView();">กลับหน้าหมวด</button>
+          </div>
+        </section>`;
+    }
+
+    function qPickedText() { return quizSession.picked.join(" "); }
+    function pickWord(i) {
+      const w = quizSession.shuffled.splice(i, 1)[0];
+      quizSession.picked.push(w);
+      renderQuiz();
+    }
+    function unpickWord(i) {
+      const w = quizSession.picked.splice(i, 1)[0];
+      quizSession.shuffled.push(w);
+      renderQuiz();
+    }
+
+    function answerQuiz(val) {
+      const q = quizSession;
+      if (q.answered) return;
+      q.answered = true;
+      const t = q.word.tenses[q.tense];
+      const clean = (val || "").trim().toLowerCase();
+      const target = q.mode === "order" ? q.sentenceWords.join(" ").toLowerCase() : t.form.toLowerCase();
+      const ok = clean === target;
+      state.endlessCount += 1;
+      if (ok) {
+        state.xp += 15 * q.tierInfo.tier;
+        if (!state.mastered.includes(q.word.id)) state.mastered.push(q.word.id);
+      }
+      saveState();
+      document.getElementById("quizFeedback").innerHTML = ok
+        ? `<div style="color:var(--ok);font-weight:800;">✓ ถูกต้อง! (+${15 * q.tierInfo.tier} XP) — ${t.ex}</div>`
+        : `<div style="color:var(--err);font-weight:800;">✕ คำตอบที่ถูก: ${q.mode === "order" ? q.sentenceWords.join(" ") : t.form}</div><div class="muted">${t.ex} (${t.th})</div>`;
+    }
+
+    function renderView() {
+      if (quizSession) return renderQuiz();
+      const v = document.getElementById("view");
+
+      if (currentTab === "home") {
+        v.innerHTML = `
+          <section class="hero">
+            <span class="badge">ระดับ: ${state.level} • ฝึกไม่จำกัด Tier 1 → Tier 3</span>
+            <h1>สวัสดี, ${state.name}</h1>
+            <p>เลือกหมวดหมู่เพื่อฝึกคำศัพท์ 3 พาส (อดีต ปัจจุบัน อนาคต) พร้อมฟังเสียงและแบบทดสอบไม่ซ้ำ</p>
+            <div class="btn-row">
+              <button class="btn-primary" onclick="startEndless('all')">∞ ฝึกไม่จำกัด (ทุกหมวด)</button>
+              <button class="btn-soft" onclick="switchTab('profile')">✉️ สลับอีเมล</button>
+            </div>
+          </section>
+          <div class="section-title">หมวดหมู่การเรียนรู้ (7 หมวด)</div>
+          <div class="grid-cats">
+            ${CATEGORIES.map(c => {
+              const items = WORDS.filter(w => w.cat === c.id);
+              const done = items.filter(w => state.mastered.includes(w.id)).length;
+              const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+              return `
+                <button class="card cat-card" onclick="startEndless('${c.id}')">
+                  <div class="cat-top"><span class="cat-icon">${c.icon}</span><span class="badge">${items.length} คำ • 3 พาส</span></div>
+                  <strong>${c.name}</strong>
+                  <span class="muted">${c.desc}</span>
+                  <div class="progress"><div style="width:${pct}%"></div></div>
+                  <span class="muted">${pct}%</span>
+                </button>`;
+            }).join("")}
+          </div>`;
+      } else if (currentTab === "vocab") {
+        const filtered = WORDS.filter(w =>
+          (vocabFilter === "all" || w.cat === vocabFilter) &&
+          (!vocabSearch || w.word.toLowerCase().includes(vocabSearch) || w.th.includes(vocabSearch))
+        );
+        v.innerHTML = `
+          <div class="section-title">คลังคำศัพท์ 3 พาส (อดีต / ปัจจุบัน / อนาคต)</div>
+          <input type="text" placeholder="ค้นหาคำศัพท์หรือคำแปล..." value="${vocabSearch}" oninput="vocabSearch=this.value.toLowerCase();renderView();" />
+          <div class="chips">
+            <button class="btn-soft btn-sm" onclick="vocabFilter='all';renderView();">ทั้งหมด</button>
+            ${CATEGORIES.map(c => `<button class="btn-soft btn-sm" onclick="vocabFilter='${c.id}';renderView();">${c.name}</button>`).join("")}
+          </div>
+          <div style="display:grid;gap:12px;">
+            ${filtered.map(w => `
+              <article class="card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <div><strong>${w.word}</strong> <span class="muted">(${w.reading}) — ${w.th}</span></div>
+                  <button class="btn-soft btn-sm" onclick="speak('${w.word}')">🔊</button>
+                </div>
+                <div class="tense-grid">
+                  <div class="tense-box"><div class="tense-label">Past • อดีต</div><div><strong>${w.tenses.past.form}</strong> <span class="muted">(${w.tenses.past.reading})</span></div><div class="muted">${w.tenses.past.ex}</div></div>
+                  <div class="tense-box"><div class="tense-label">Present • ปัจจุบัน</div><div><strong>${w.tenses.present.form}</strong> <span class="muted">(${w.tenses.present.reading})</span></div><div class="muted">${w.tenses.present.ex}</div></div>
+                  <div class="tense-box"><div class="tense-label">Future • อนาคต</div><div><strong>${w.tenses.future.form}</strong> <span class="muted">(${w.tenses.future.reading})</span></div><div class="muted">${w.tenses.future.ex}</div></div>
+                </div>
+              </article>`).join("")}
+          </div>`;
+      } else if (currentTab === "level") {
+        v.innerHTML = `
+          <section class="card" style="margin-top:14px;">
+            <h2>วัดระดับภาษาอังกฤษ</h2>
+            <p class="muted">ระดับปัจจุบัน: <strong>${state.level}</strong> • ฝึกไปแล้ว ${state.endlessCount} ข้อ</p>
+            <div class="btn-row">
+              <button class="btn-soft" onclick="state.level='Beginner';saveState();renderView();">Beginner</button>
+              <button class="btn-soft" onclick="state.level='Intermediate';saveState();renderView();">Intermediate</button>
+              <button class="btn-primary" onclick="startEndless('all')">เริ่มโหมดไล่ระดับ</button>
+            </div>
+          </section>`;
+      } else {
+        v.innerHTML = `
+          <section class="card" style="margin-top:14px;">
+            <h2>บัญชี & ประวัติการเข้าใช้งาน</h2>
+            <p class="muted">ล็อกอินด้วยอีเมลเพื่อแยกบันทึกคะแนนและประวัติในเครื่อง</p>
+            <div class="btn-row">
+              <input id="emailInput" type="email" value="${state.email}" placeholder="name@example.com" style="flex:1;min-width:200px;" />
+              <button class="btn-primary" onclick="loginEmail()">เข้าสู่ระบบ / สลับอีเมล</button>
+            </div>
+            <div class="section-title">ประวัติการเข้าใช้ล่าสุด</div>
+            <ul class="log-list">${(state.logs || []).map(l => `<li>🕒 ${l}</li>`).join("")}</ul>
+          </section>`;
+      }
+    }
+
+    renderTopbar();
+    renderView();
+  </script>
+</body>
+</html>
